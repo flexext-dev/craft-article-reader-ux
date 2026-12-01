@@ -1,0 +1,89 @@
+{% import "_includes/forms" as forms %}
+
+{{ forms.selectField({
+  label: 'Table of Contents Theme (WCAG 2.2 AA)',
+  id: 'theme',
+  name: 'theme',
+  value: settings.theme,
+  options: [
+    { label: 'Auto (Follows Site Light / Dark Mode)', value: 'auto' },
+    { label: 'Crisp Light', value: 'light' },
+    { label: 'Dark Slate', value: 'dark' }
+  ]
+}) }}
+
+{{ forms.textField({
+  label: 'Table of Contents Heading',
+  id: 'tocTitle',
+  name: 'tocTitle',
+  value: settings.tocTitle
+}) }}
+
+{{ forms.textField({
+  label: 'Reading Speed (Words Per Minute)',
+  id: 'wordsPerMinute',
+  name: 'wordsPerMinute',
+  type: 'number',
+  value: settings.wordsPerMinute
+}) }}
+
+{{ forms.textField({
+  label: 'Minimum Headings to Show TOC',
+  id: 'minHeadings',
+  name: 'minHeadings',
+  type: 'number',
+  value: settings.minHeadings
+}) }}
+
+{{ forms.selectField({
+  label: 'Maximum Heading Depth',
+  id: 'maxHeadingDepth',
+  name: 'maxHeadingDepth',
+  value: settings.maxHeadingDepth,
+  options: [
+    { label: 'H2 only', value: 2 },
+    { label: 'H2 + H3 (Recommended)', value: 3 },
+    { label: 'H2 + H3 + H4', value: 4 }
+  ]
+}) }}
+
+{{ forms.lightswitchField({
+  label: 'Collapsible Table of Contents (<details>)',
+  id: 'tocCollapsible',
+  name: 'tocCollapsible',
+  on: settings.tocCollapsible
+}) }}
+
+<hr />
+<h2>Progress Bar, Copy Anchors &amp; Article Schema</h2>
+
+{{ forms.lightswitchField({
+  label: 'Sticky Scroll Reading Progress Bar',
+  instructions: 'Render via {{ craft.articleUx.progressBar() }} in your article layout.',
+  id: 'enableProgressBar',
+  name: 'enableProgressBar',
+  on: settings.enableProgressBar
+}) }}
+
+{{ forms.textField({
+  label: 'Progress Bar Hex Color',
+  id: 'progressBarColor',
+  name: 'progressBarColor',
+  value: settings.progressBarColor
+}) }}
+
+{{ forms.lightswitchField({
+  label: '1-Click Copy Heading Anchor Links',
+  instructions: 'Adds an accessible "#" copy-link anchor next to each heading.',
+  id: 'enableCopyAnchors',
+  name: 'enableCopyAnchors',
+  on: settings.enableCopyAnchors
+}) }}
+
+{{ forms.lightswitchField({
+  label: 'Automated Schema.org Article JSON-LD',
+  instructions: 'Render via {{ craft.articleUx.articleSchema(entry, entry.body) }} with accurate wordCount & timeRequired.',
+  id: 'enableArticleSchema',
+  name: 'enableArticleSchema',
+  on: settings.enableArticleSchema
+}) }}
