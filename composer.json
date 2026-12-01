@@ -1,0 +1,58 @@
+{
+  "name": "flexext/craft-article-reader-ux",
+  "description": "Automatic Table of Contents (H2-H4 anchor injector), Reading Time Estimator, Sticky Scroll Reading Progress Bar, and Article Schema.org JSON-LD for Craft CMS 4 & 5.",
+  "type": "craft-plugin",
+  "version": "1.0.0",
+  "keywords": [
+    "craftcms",
+    "craft-plugin",
+    "table-of-contents",
+    "toc",
+    "reading-time",
+    "progress-bar",
+    "blog",
+    "articles",
+    "schema-org",
+    "seo"
+  ],
+  "license": "proprietary",
+  "authors": [
+    {
+      "name": "FlexExt",
+      "homepage": "https://flexext.dev",
+      "email": "contact@flexext.dev"
+    }
+  ],
+  "support": {
+    "email": "contact@flexext.dev",
+    "issues": "https://github.com/flexext-dev/craft-article-reader-ux/issues",
+    "source": "https://github.com/flexext-dev/craft-article-reader-ux",
+    "docs": "https://github.com/flexext-dev/craft-article-reader-ux/blob/main/README.md"
+  },
+  "require": {
+    "php": "^8.1",
+    "craftcms/cms": "^4.5.0 || ^5.0.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "flexext\\articleux\\": "src/"
+    }
+  },
+  "extra": {
+    "name": "Article Reader UX & Table of Contents",
+    "handle": "article-reader-ux",
+    "developer": "FlexExt",
+    "developerUrl": "https://flexext.dev",
+    "documentationUrl": "https://github.com/flexext-dev/craft-article-reader-ux/blob/main/README.md",
+    "changelogUrl": "https://raw.githubusercontent.com/flexext-dev/craft-article-reader-ux/main/CHANGELOG.md",
+    "class": "flexext\\articleux\\Plugin",
+    "hasCpSettings": true,
+    "hasCpSection": false
+  },
+  "config": {
+    "allow-plugins": {
+      "yiisoft/yii2-composer": true,
+      "craftcms/plugin-installer": true
+    }
+  }
+}
